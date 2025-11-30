@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>IronWill Coach</title>
+    
+    <!-- PWA / Mobile Web App Settings -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#111111">
+    <meta name="mobile-web-app-capable" content="yes">
+    
+    <!-- Base64 App Icon (Nike Style "IW" Logo) -->
+    <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAACXBIWXMAAA7DAAAOwwHHb6hkAAACZklEQVR4nO3dy23CQBBA0V0COSInJ6EObIg6IIo6SE5CiAgowY535j+rWy0ee7wzOwyQdF3XBSBf+t4BwJCAgIQABKQEIChjA9J6vW6Hw6E9Ho/2+Xy2/X7f3t/f2+VyaZfLpT0ej/Z6vdrtdmuPx6N9f3+31+vV3t/f2+12a/f7vX1+frbr9douFv03/Xw+2/f3d/v5+Wn3+/3n/9u2bV+fH4/HP/9P6wLS/X5v+/2+fX19te/v7/b19dV2u137+Phon5+f7fPzs+12u/bx8dF2u137/Pxsu92ufX9/t5+fn/b9/d2+vr7afr9vt9utvxcgIGMD0v1+b9/f3+3r66t9fX213W7XPj4+2ufnZ9vtdm2327XPz8+22+3ax8dH2+127evrq319fbXv7+/2+fn5719c6wISAhACEpAQgICEAAQkBCAgIQABCQEISAhAQEIAAhICEJAQgICEAAQkBCAgIQABCQEISAhAQEIAAhICEJAQgICEAAQkBCAgIQABCQEISAhAQEIAAhICEJAQgICEAAQkBCAgIQABCQEISAhAQEIAAhICEJAQgICEAAQkBCAgIQABCQEISAhAQEIAAhICEJAQgICEAAQkBCAgIQABCQEISAhAQEIAAhICEJAQgICEAAQkBCAgIQABCQEISAhAQEIAAhICEJAQgICEAAQkBCAgIQABCQEISAhAQEIAAhICEJAQgICEAAQkBCAgIQABCQEISAhAQEIAAhICEJAQgICEAAQkBCAgIQABCQEISAhAQEIAAhICEJAQgICEAAQkBCAgIQABCQEISAhAQEIAAhICEJAQgICEAAQkBCD0A15/l+Fv105ZAAAAAElFTkSuQmCC" />
+    <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAACXBIWXMAAA7DAAAOwwHHb6hkAAACZklEQVR4nO3dy23CQBBA0V0COSInJ6EObIg6IIo6SE5CiAgowY535j+rWy0ee7wzOwyQdF3XBSBf+t4BwJCAgIQABKQEIChjA9J6vW6Hw6E9Ho/2+Xy2/X7f3t/f2+VyaZfLpT0ej/Z6vdrtdmuPx6N9f3+31+vV3t/f2+12a/f7vX1+frbr9douFv03/Xw+2/f3d/v5+Wn3+/3n/9u2bV+fH4/HP/9P6wLS/X5v+/2+fX19te/v7/b19dV2u137+Phon5+f7fPzs+12u/bx8dF2u137+Phon5+f7fPzs+12ufX9/t5+fn/b9/d2+vr7afr9vt9utvxcgIGMD0v1+b9/f3+3r66t9fX213W7XPj4+2ufnZ9vtdm2327XPz8+22+3ax8dH2+127evrq319fbXv7+/2+fn5719c6wISAhACEpAQgICEAAQkBCAgIQABCQEISAhAQEIAAhICEJAQgICEAAQkBCAgIQABCQEISAhAQEIAAhICEJAQgICEAAQkBCAgIQABCQEISAhAQEIAAhICEJAQgICEAAQkBCAgIQABCQEISAhAQEIAAhICEJAQgICEAAQkBCAgIQABCQEISAhAQEIAAhICEJAQgICEAAQkBCAgIQABCQEISAhAQEIAAhICEJAQgICEAAQkBCAgIQABCQEISAhAQEIAAhICEJAQgICEAAQkBCAgIQABCQEISAhAQEIAAhICEJAQgICEAAQkBCAgIQABCQEISAhAQEIAAhICEJAQgICEAAQkBCD0A15/l+Fv105ZAAAAAElFTkSuQmCC" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- React & Babel -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              display: ['Anton', 'sans-serif'],
+            },
+            colors: {
+              nike: {
+                black: '#111111',
+                grey: '#222222',
+                lightGrey: '#333333',
+                volt: '#D1FA4E',
+                voltDark: '#a3c72e',
+                white: '#F5F5F5',
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      body {
+        background-color: #111111;
+        color: #F5F5F5;
+        font-family: 'Inter', sans-serif;
+        -webkit-tap-highlight-color: transparent;
+        overscroll-behavior-y: none; /* Prevent bounce effect */
+      }
+      /* Custom safe area for iPhone notch */
+      .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+      .pt-safe { padding-top: env(safe-area-inset-top); }
+    </style>
+    
+    <!-- Import Map for Google GenAI SDK (ESM) -->
+    <script type="importmap">
+    {
+      "imports": {
+        "@google/genai": "https://esm.run/@google/genai"
+      }
+    }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!-- MAIN APP LOGIC -->
+    <script type="text/babel" data-type="module">
+      import { GoogleGenAI } from "@google/genai";
+
+      // --- Types ---
+      const Tab = {
+        HOME: 'HOME',
+        WORKOUT: 'WORKOUT',
+        CALENDAR: 'CALENDAR',
+        PROFILE: 'PROFILE',
+      };
+
+      const BODY_PARTS = [
+        '胸部 (Chest)',
+        '背部 (Back)',
+        '腿部 (Legs)',
+        '肩膀與手臂 (Shoulders & Arms)',
+        '核心與有氧 (Core & Cardio)',
+        '全身 (Full Body)',
+      ];
+
+      // --- Components ---
+
+      // 1. Simple Line Chart (Custom SVG to avoid heavy library dependencies)
+      const SimpleChart = ({ history }) => {
+        if (history.length < 2) {
+          return (
+            <div className="h-48 flex items-center justify-center text-gray-500 text-sm italic border border-dashed border-gray-700 rounded-xl">
+              需至少兩筆紀錄以顯示圖表
+            </div>
+          );
+        }
+
+        const data = [...history].sort((a, b) => new Date(a.date) - new Date(b.date));
+        const weights = data.map(d => d.weight);
+        const minW = Math.min(...weights) - 2;
+        const maxW = Math.max(...weights) + 2;
+        
+        // SVG Dimensions
+        const width = 300;
+        const height = 150;
+        const padding = 20;
+
+        const getX = (index) => padding + (index / (data.length - 1)) * (width - padding * 2);
+        const getY = (weight) => height - padding - ((weight - minW) / (maxW - minW)) * (height - padding * 2);
+
+        const points = data.map((d, i) => `${getX(i)},${getY(d.weight)}`).join(' ');
+
+        return (
+          <div className="w-full overflow-hidden">
+             <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-auto text-nike-volt">
+                {/* Grid Lines */}
+                <line x1={padding} y1={height-padding} x2={width-padding} y2={height-padding} stroke="#333" strokeWidth="1" />
+                <line x1={padding} y1={padding} x2={padding} y2={height-padding} stroke="#333" strokeWidth="1" />
+                
+                {/* Line */}
+                <polyline 
+                    fill="none" 
+                    stroke="currentColor" 
+                    strokeWidth="3" 
+                    points={points} 
+                />
+                
+                {/* Dots */}
+                {data.map((d, i) => (
+                    <g key={i}>
+                        <circle cx={getX(i)} cy={getY(d.weight)} r="4" fill="#111" stroke="currentColor" strokeWidth="2" />
+                        <text x={getX(i)} y={getY(d.weight) - 10} textAnchor="middle" fill="#fff" fontSize="10">
+                            {d.weight}
+                        </text>
+                         <text x={getX(i)} y={height - 5} textAnchor="middle" fill="#666" fontSize="8">
+                            {new Date(d.date).toLocaleDateString(undefined, {month:'numeric', day:'numeric'})}
+                        </text>
+                    </g>
+                ))}
+             </svg>
+          </div>
+        );
+      };
+
+      // 2. Timer Component
+      const Timer = ({ onClose }) => {
+        const [timeLeft, setTimeLeft] = React.useState(0);
+        const [isActive, setIsActive] = React.useState(false);
+        const [initialTime, setInitialTime] = React.useState(0);
+
+        React.useEffect(() => {
+          let interval;
+          if (isActive && timeLeft > 0) {
+            interval = window.setInterval(() => {
+              setTimeLeft((prev) => prev - 1);
+            }, 1000);
+          } else if (timeLeft === 0) {
+            setIsActive(false);
+            if (initialTime > 0) {
+              if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+            }
+          }
+          return () => clearInterval(interval);
+        }, [isActive, timeLeft, initialTime]);
+
+        const startTimer = (seconds) => {
+          setInitialTime(seconds);
+          setTimeLeft(seconds);
+          setIsActive(true);
+        };
+
+        const progress = initialTime > 0 ? (timeLeft / initialTime) * 100 : 0;
+
+        return (
+          <div className="fixed inset-0 z-50 flex items-end justify-center pointer-events-none pb-24 px-4">
+            <div className="bg-nike-grey border border-nike-lightGrey w-full max-w-md rounded-2xl p-4 shadow-2xl pointer-events-auto relative overflow-hidden">
+              <button onClick={onClose} className="absolute top-2 right-3 text-gray-400 hover:text-white">
+                  <i className="fa-solid fa-times"></i>
+              </button>
+              <h3 className="text-nike-volt font-display text-xl uppercase mb-4 tracking-wider">Rest Timer</h3>
+              <div className="flex justify-center mb-6 relative">
+                   <div className="text-6xl font-display font-bold tabular-nums tracking-tighter text-white">
+                      {Math.floor(timeLeft / 60)}:{String(timeLeft % 60).padStart(2, '0')}
+                   </div>
+              </div>
+              <div className="w-full bg-black h-2 rounded-full mb-6 overflow-hidden">
+                  <div className="bg-nike-volt h-full transition-all duration-1000 ease-linear" style={{ width: `${progress}%` }} />
+              </div>
+              <div className="grid grid-cols-4 gap-2">
+                {[30, 60, 90, 180].map((sec) => (
+                  <button
+                    key={sec}
+                    onClick={() => startTimer(sec)}
+                    className={`py-3 rounded-lg font-bold text-sm transition-colors ${
+                      isActive && initialTime === sec ? 'bg-nike-volt text-black' : 'bg-nike-lightGrey text-gray-300 hover:bg-gray-600'
+                    }`}
+                  >
+                    {sec < 60 ? `${sec}s` : `${sec/60}m`}
+                  </button>
+                ))}
+              </div>
+              {isActive && (
+                  <button onClick={() => setIsActive(false)} className="w-full mt-3 bg-red-500/20 text-red-500 py-2 rounded-lg font-bold border border-red-500/50 hover:bg-red-500/40">STOP</button>
+              )}
+            </div>
+          </div>
+        );
+      };
+
+      // 3. API Key Modal Component
+      const ApiKeyModal = ({ isOpen, onClose, onSave }) => {
+          const [key, setKey] = React.useState('');
+
+          if (!isOpen) return null;
+
+          return (
+              <div className="fixed inset-0 z-[60] bg-black/80 backdrop-blur-sm flex items-center justify-center p-6">
+                  <div className="bg-nike-grey border border-nike-lightGrey rounded-2xl p-6 w-full max-w-sm">
+                      <h3 className="text-xl font-display text-nike-volt uppercase mb-2">Setup API Key</h3>
+                      <p className="text-sm text-gray-400 mb-4">
+                          本 APP 使用 Google Gemini AI。由於是純前端運作，請輸入您的 Gemini API Key。您的 Key 僅會儲存在手機端。
+                      </p>
+                      <input 
+                          type="password" 
+                          placeholder="Paste your API Key here"
+                          className="w-full bg-black/50 border border-gray-600 rounded-lg p-3 text-white mb-4 focus:border-nike-volt focus:outline-none"
+                          value={key}
+                          onChange={(e) => setKey(e.target.value)}
+                      />
+                      <div className="flex gap-2">
+                          <button onClick={onClose} className="flex-1 py-3 bg-gray-700 rounded-lg font-bold text-sm">Cancel</button>
+                          <button 
+                              onClick={() => onSave(key)}
+                              disabled={!key}
+                              className="flex-1 py-3 bg-nike-volt text-black rounded-lg font-bold text-sm disabled:opacity-50"
+                          >
+                              Save
+                          </button>
+                      </div>
+                      <p className="text-[10px] text-gray-600 mt-4 text-center">
+                          <a href="https://aistudio.google.com/app/apikey" target="_blank" className="underline hover:text-white">Get a free key here</a>
+                      </p>
+                  </div>
+              </div>
+          );
+      };
+
+      // --- Main App ---
+      const Icons = {
+        Home: "fa-solid fa-house",
+        Dumbbell: "fa-solid fa-dumbbell",
+        Calendar: "fa-regular fa-calendar-days",
+        User: "fa-regular fa-user",
+        Check: "fa-solid fa-check",
+        Plus: "fa-solid fa-plus",
+        Fire: "fa-solid fa-fire",
+        Clock: "fa-regular fa-clock",
+        Robot: "fa-solid fa-robot",
+        Settings: "fa-solid fa-cog",
+      };
+
+      function App() {
+        const [activeTab, setActiveTab] = React.useState(Tab.HOME);
+        const [showTimer, setShowTimer] = React.useState(false);
+        const [showApiKeyModal, setShowApiKeyModal] = React.useState(false);
+        const [apiKey, setApiKey] = React.useState('');
+
+        // App Data
+        const [profile, setProfile] = React.useState({
+          height: 175,
+          weight: 75,
+          bodyFat: 15,
+          history: []
+        });
+        
+        const [dailyQuote, setDailyQuote] = React.useState(null);
+        const [currentPlan, setCurrentPlan] = React.useState(null);
+        const [workoutHistory, setWorkoutHistory] = React.useState([]);
+        
+        // Generator State
+        const [selectedBodyPart, setSelectedBodyPart] = React.useState(BODY_PARTS[0]);
+        const [focusArea, setFocusArea] = React.useState("");
+        const [isGenerating, setIsGenerating] = React.useState(false);
+
+        // --- Effects ---
+        React.useEffect(() => {
+          const savedProfile = localStorage.getItem('ironwill_profile');
+          const savedPlan = localStorage.getItem('ironwill_currentPlan');
+          const savedHistory = localStorage.getItem('ironwill_history');
+          const savedQuote = localStorage.getItem('ironwill_quote');
+          const savedKey = localStorage.getItem('ironwill_api_key');
+
+          if (savedProfile) setProfile(JSON.parse(savedProfile));
+          if (savedPlan) setCurrentPlan(JSON.parse(savedPlan));
+          if (savedHistory) setWorkoutHistory(JSON.parse(savedHistory));
+          if (savedKey) setApiKey(savedKey);
+          
+          if (savedQuote) {
+              const parsed = JSON.parse(savedQuote);
+              const today = new Date().toDateString();
+              if (parsed.date === today) {
+                  setDailyQuote(parsed.data);
+              } else if (savedKey) {
+                  fetchNewQuote(savedKey);
+              }
+          } else if (savedKey) {
+              fetchNewQuote(savedKey);
+          }
+        }, []);
+
+        React.useEffect(() => {
+          localStorage.setItem('ironwill_profile', JSON.stringify(profile));
+        }, [profile]);
+
+        React.useEffect(() => {
+          if (currentPlan) localStorage.setItem('ironwill_currentPlan', JSON.stringify(currentPlan));
+          else localStorage.removeItem('ironwill_currentPlan');
+        }, [currentPlan]);
+
+        React.useEffect(() => {
+          localStorage.setItem('ironwill_history', JSON.stringify(workoutHistory));
+        }, [workoutHistory]);
+
+        // --- Gemini Service Logic ---
+        const getAIClient = (key) => new GoogleGenAI({ apiKey: key });
+
+        const fetchNewQuote = async (keyToUse) => {
+          const key = keyToUse || apiKey;
+          if (!key) return;
+
+          try {
+            const ai = getAIClient(key);
+            const prompt = "Give me one short, powerful motivational quote for bodybuilding/fitness in Traditional Chinese, followed by the English translation. Format: Chinese | English -- Author. JSON schema: {text: string, author: string}";
+            const response = await ai.models.generateContent({
+              model: 'gemini-2.5-flash',
+              contents: prompt,
+              config: { responseMimeType: 'application/json' }
+            });
+
+            if (response.text) {
+                const quote = JSON.parse(response.text);
+                setDailyQuote(quote);
+                localStorage.setItem('ironwill_quote', JSON.stringify({
+                    date: new Date().toDateString(),
+                    data: quote
+                }));
+            }
+          } catch (e) {
+            console.error("Quote Error", e);
+            setDailyQuote({ text: "沒有奇蹟，只有累積。", author: "IronWill" });
+          }
+        };
+
+        const generateWorkoutPlan = async () => {
+          if (!apiKey) {
+              setShowApiKeyModal(true);
+              return;
+          }
+          if (!profile.weight) {
+              alert("請先在個人檔案設定體重資料");
+              setActiveTab(Tab.PROFILE);
+              return;
+          }
+          
+          setIsGenerating(true);
+          try {
+              const ai = getAIClient(apiKey);
+              const prompt = `
+                Role: World-class Bodybuilding Coach (specializing in FST-7, Progressive Overload).
+                Task: Create a workout routine (JSON array).
+                Language: Traditional Chinese (繁體中文).
+                User Stats: ${profile.weight}kg, ${profile.bodyFat}% BF.
+                Target: ${selectedBodyPart}.
+                Focus: ${focusArea || "General Mass/Strength"}.
+                Reqs: 5-7 exercises. Include name, sets (number), reps (string), notes (string).
+              `;
+              
+              const response = await ai.models.generateContent({
+                model: 'gemini-2.5-flash',
+                contents: prompt,
+                config: {
+                    responseMimeType: 'application/json',
+                    responseSchema: {
+                        type: "ARRAY",
+                        items: {
+                            type: "OBJECT",
+                            properties: {
+                                name: { type: "STRING" },
+                                sets: { type: "NUMBER" },
+                                reps: { type: "STRING" },
+                                notes: { type: "STRING" }
+                            },
+                            required: ["name", "sets", "reps", "notes"]
+                        }
+                    }
+                }
+              });
+
+              if (response.text) {
+                  const exercises = JSON.parse(response.text).map(ex => ({ ...ex, completed: false }));
+                  const newPlan = {
+                      id: Date.now().toString(),
+                      date: new Date().toISOString(),
+                      targetPart: selectedBodyPart,
+                      focusArea: focusArea,
+                      exercises: exercises,
+                      completed: false
+                  };
+                  setCurrentPlan(newPlan);
+              }
+          } catch (e) {
+              alert("生成失敗: " + e.message);
+          } finally {
+              setIsGenerating(false);
+          }
+        };
+
+        // --- Actions ---
+        const handleSaveKey = (key) => {
+            localStorage.setItem('ironwill_api_key', key);
+            setApiKey(key);
+            setShowApiKeyModal(false);
+            fetchNewQuote(key);
+        };
+
+        const toggleExercise = (index) => {
+            if (!currentPlan) return;
+            const newExercises = [...currentPlan.exercises];
+            newExercises[index].completed = !newExercises[index].completed;
+            const allDone = newExercises.every(e => e.completed);
+            setCurrentPlan({ ...currentPlan, exercises: newExercises, completed: allDone });
+        };
+
+        const finishWorkout = () => {
+            if (!currentPlan) return;
+            const finishedPlan = { ...currentPlan, completed: true };
+            setWorkoutHistory([finishedPlan, ...workoutHistory]);
+            setCurrentPlan(null);
+            setFocusArea("");
+            setActiveTab(Tab.CALENDAR);
+        };
+
+        const updateProfile = (key, value) => {
+            setProfile(prev => ({ ...prev, [key]: value }));
+        };
+
+        const saveProfileSnapshot = () => {
+            const newEntry = {
+                date: new Date().toISOString(),
+                weight: profile.weight,
+                bodyFat: profile.bodyFat
+            };
+            setProfile(prev => ({
+                ...prev,
+                history: [...prev.history, newEntry].sort((a,b) => new Date(a.date) - new Date(b.date))
+            }));
+            alert("體態紀錄已儲存");
+        };
+
+        // --- Render Views ---
+        const renderHome = () => (
+            <div className="space-y-6 pb-24 pt-safe">
+              <header className="flex justify-between items-center">
+                <div>
+                    <h1 className="text-3xl font-display uppercase italic tracking-wide text-white">IronWill</h1>
+                    <p className="text-xs text-gray-400 font-bold tracking-widest uppercase">Make it Count</p>
+                </div>
+                <div onClick={() => setShowApiKeyModal(true)} className="flex items-center gap-3">
+                    <div className="h-10 w-10 bg-nike-lightGrey rounded-full flex items-center justify-center border border-gray-700">
+                        <span className="font-display text-nike-volt">{profile.weight}</span>
+                        <span className="text-[10px] text-gray-500 ml-0.5">KG</span>
+                    </div>
+                </div>
+              </header>
+
+              <div className="bg-nike-volt p-6 rounded-2xl shadow-lg relative overflow-hidden group">
+                <div className="absolute -right-4 -bottom-4 text-9xl text-black opacity-10 rotate-12 pointer-events-none">
+                    <i className="fa-solid fa-quote-right"></i>
+                </div>
+                <p className="font-display text-3xl text-black leading-tight uppercase mb-2">
+                    {dailyQuote?.text || "請先設定 API Key 以獲取 AI 內容"}
+                </p>
+                <p className="text-black font-bold text-sm opacity-70 border-t border-black/20 pt-2 inline-block">
+                    {dailyQuote?.author || "System"}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <button onClick={() => setActiveTab(Tab.WORKOUT)} className="bg-nike-grey p-5 rounded-2xl flex flex-col justify-between h-32 border border-gray-800 hover:border-nike-volt transition-colors">
+                    <div className="w-8 h-8 rounded-full bg-nike-lightGrey flex items-center justify-center text-nike-volt"><i className={Icons.Plus}></i></div>
+                    <div className="text-left">
+                        <p className="text-gray-400 text-xs font-bold uppercase">Start New</p>
+                        <p className="text-xl font-display uppercase text-white">Workout</p>
+                    </div>
+                </button>
+                <div className="bg-nike-grey p-5 rounded-2xl flex flex-col justify-between h-32 border border-gray-800">
+                     <div className="w-8 h-8 rounded-full bg-nike-lightGrey flex items-center justify-center text-orange-500"><i className={Icons.Fire}></i></div>
+                    <div className="text-left">
+                        <p className="text-gray-400 text-xs font-bold uppercase">Total Workouts</p>
+                        <p className="text-xl font-display uppercase text-white">{workoutHistory.length}</p>
+                    </div>
+                </div>
+              </div>
+              
+              {!apiKey && (
+                  <button onClick={() => setShowApiKeyModal(true)} className="w-full py-3 bg-red-900/50 border border-red-500/50 text-red-200 rounded-xl text-sm font-bold flex items-center justify-center gap-2">
+                      <i className="fa-solid fa-triangle-exclamation"></i>
+                      Setup API Key Needed
+                  </button>
+              )}
+            </div>
+        );
+
+        const renderWorkout = () => {
+            if (currentPlan) {
+                return (
+                    <div className="pb-32 pt-safe relative min-h-screen flex flex-col">
+                        <div className="flex justify-between items-center mb-6">
+                            <div>
+                                <h2 className="text-2xl font-display uppercase text-nike-volt">{currentPlan.targetPart}</h2>
+                                <p className="text-xs text-gray-400 uppercase tracking-wider">{currentPlan.focusArea || "Standard Protocol"}</p>
+                            </div>
+                            <button onClick={() => setShowTimer(true)} className="bg-nike-lightGrey hover:bg-gray-600 h-10 w-10 rounded-full flex items-center justify-center transition-colors">
+                                <i className={`${Icons.Clock} text-nike-volt`}></i>
+                            </button>
+                        </div>
+                        <div className="space-y-4 flex-1">
+                            {currentPlan.exercises.map((ex, idx) => (
+                                <div key={idx} onClick={() => toggleExercise(idx)} className={`p-4 rounded-xl border transition-all duration-300 cursor-pointer ${ex.completed ? 'bg-nike-volt/10 border-nike-volt/30' : 'bg-nike-grey border-transparent hover:border-gray-600'}`}>
+                                    <div className="flex items-start justify-between">
+                                        <div className="flex-1">
+                                            <h4 className={`font-bold text-lg mb-1 ${ex.completed ? 'text-nike-volt line-through' : 'text-white'}`}>{ex.name}</h4>
+                                            <div className="flex gap-3 text-sm text-gray-400">
+                                                <span className="bg-black/30 px-2 py-0.5 rounded text-gray-300">{ex.sets} Sets</span>
+                                                <span className="bg-black/30 px-2 py-0.5 rounded text-gray-300">{ex.reps}</span>
+                                            </div>
+                                            <p className="text-xs text-gray-500 mt-2 italic border-l-2 border-nike-volt pl-2">{ex.notes}</p>
+                                        </div>
+                                        <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center mt-1 transition-colors ${ex.completed ? 'bg-nike-volt border-nike-volt' : 'border-gray-500'}`}>
+                                            {ex.completed && <i className="fa-solid fa-check text-black text-xs"></i>}
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                        <button onClick={finishWorkout} className="w-full bg-nike-volt text-black font-display text-xl uppercase py-4 rounded-full mt-8 shadow-[0_0_20px_rgba(209,250,78,0.3)]">Complete Workout</button>
+                        <button onClick={() => { if(confirm("確定放棄目前訓練？")) setCurrentPlan(null); }} className="w-full text-gray-500 text-xs font-bold uppercase mt-4 py-2 hover:text-red-500">Cancel Plan</button>
+                    </div>
+                );
+            }
+            return (
+                <div className="pb-24 pt-safe">
+                    <h2 className="text-2xl font-display uppercase mb-6 text-white">Setup Training</h2>
+                    <div className="space-y-6">
+                        <div className="bg-nike-grey p-5 rounded-2xl border border-gray-800">
+                            <label className="block text-nike-volt text-xs font-bold uppercase tracking-wider mb-4">Target Body Part</label>
+                            <div className="grid grid-cols-2 gap-3">
+                                {BODY_PARTS.map(part => (
+                                    <button key={part} onClick={() => setSelectedBodyPart(part)} className={`text-left text-sm font-bold p-3 rounded-xl transition-all ${selectedBodyPart === part ? 'bg-white text-black' : 'bg-black/30 text-gray-400'}`}>
+                                        {part.split(' ')[0]} <br/><span className="text-[10px] opacity-60 font-normal">{part.split('(')[1].replace(')', '')}</span>
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+                        <div className="bg-nike-grey p-5 rounded-2xl border border-gray-800">
+                            <label className="block text-nike-volt text-xs font-bold uppercase tracking-wider mb-2">Coach Instructions (AI)</label>
+                            <div className="relative">
+                                <i className={`${Icons.Robot} absolute left-3 top-3 text-gray-500`}></i>
+                                <input type="text" value={focusArea} onChange={(e) => setFocusArea(e.target.value)} placeholder="e.g. Upper chest, Width..." className="w-full bg-black/30 border border-gray-700 rounded-xl py-3 pl-10 pr-4 text-white text-sm focus:border-nike-volt focus:outline-none" />
+                            </div>
+                        </div>
+                        <button onClick={generateWorkoutPlan} disabled={isGenerating} className="w-full bg-nike-volt text-black font-display text-xl uppercase py-4 rounded-full shadow-lg disabled:opacity-50 flex items-center justify-center gap-2">
+                            {isGenerating ? <><i className="fa-solid fa-circle-notch fa-spin"></i> Generating...</> : "Create Plan"}
+                        </button>
+                    </div>
+                </div>
+            );
+        };
+
+        const renderCalendar = () => (
+            <div className="pb-24 pt-safe">
+                <h2 className="text-2xl font-display uppercase mb-6 text-white">History Log</h2>
+                <div className="space-y-4">
+                    {workoutHistory.length === 0 ? (
+                        <div className="text-center py-10 opacity-50"><i className="fa-regular fa-calendar-times text-4xl mb-2 text-white"></i><p className="text-gray-400">No history yet.</p></div>
+                    ) : (
+                        workoutHistory.map((w, i) => (
+                            <div key={i} className="bg-nike-grey rounded-xl p-4 border-l-4 border-nike-volt flex justify-between items-center">
+                                <div>
+                                    <h4 className="font-bold text-white">{w.targetPart}</h4>
+                                    <p className="text-xs text-gray-400 mt-1">{new Date(w.date).toLocaleDateString()}</p>
+                                </div>
+                                <div className="text-right">
+                                    <span className="text-2xl font-display text-white">{w.exercises.filter(e => e.completed).length}</span>
+                                    <span className="text-xs text-gray-500 uppercase block">Exercises</span>
+                                </div>
+                            </div>
+                        ))
+                    )}
+                </div>
+            </div>
+        );
+
+        const renderProfile = () => (
+            <div className="pb-24 pt-safe space-y-6">
+                <div className="flex justify-between items-center">
+                    <h2 className="text-2xl font-display uppercase text-white">Athlete Profile</h2>
+                    <button onClick={() => setShowApiKeyModal(true)} className="text-xs text-gray-500 hover:text-nike-volt"><i className="fa-solid fa-key"></i> Key</button>
+                </div>
+                <div className="bg-nike-grey p-6 rounded-2xl border border-gray-800">
+                    <div className="grid grid-cols-2 gap-6">
+                        <div><label className="text-gray-500 text-xs font-bold uppercase block mb-2">Height (cm)</label><input type="number" value={profile.height} onChange={(e) => updateProfile('height', parseFloat(e.target.value))} className="bg-black/30 w-full rounded-lg p-3 text-white font-display text-xl border border-gray-700 focus:border-nike-volt focus:outline-none"/></div>
+                        <div><label className="text-gray-500 text-xs font-bold uppercase block mb-2">Weight (kg)</label><input type="number" value={profile.weight} onChange={(e) => updateProfile('weight', parseFloat(e.target.value))} className="bg-black/30 w-full rounded-lg p-3 text-white font-display text-xl border border-gray-700 focus:border-nike-volt focus:outline-none"/></div>
+                        <div><label className="text-gray-500 text-xs font-bold uppercase block mb-2">Body Fat (%)</label><input type="number" value={profile.bodyFat} onChange={(e) => updateProfile('bodyFat', parseFloat(e.target.value))} className="bg-black/30 w-full rounded-lg p-3 text-white font-display text-xl border border-gray-700 focus:border-nike-volt focus:outline-none"/></div>
+                        <div className="flex items-end"><button onClick={saveProfileSnapshot} className="w-full bg-white text-black font-bold h-[54px] rounded-lg uppercase text-sm hover:bg-gray-200">Save Log</button></div>
+                    </div>
+                </div>
+                <div>
+                    <h3 className="text-nike-volt font-display text-lg uppercase mb-2">Weight Progression</h3>
+                    <div className="bg-nike-grey p-4 rounded-2xl border border-gray-800">
+                        <SimpleChart history={profile.history} />
+                    </div>
+                </div>
+                <div className="bg-nike-grey p-4 rounded-2xl border border-gray-800 text-center text-gray-500 text-xs">
+                    IronWill Coach v1.0 • Standalone Mobile Web App
+                </div>
+            </div>
+        );
+
+        return (
+            <div className="bg-nike-black min-h-screen text-white font-sans selection:bg-nike-volt selection:text-black">
+              <main className="p-6 max-w-lg mx-auto min-h-screen">
+                {activeTab === Tab.HOME && renderHome()}
+                {activeTab === Tab.WORKOUT && renderWorkout()}
+                {activeTab === Tab.CALENDAR && renderCalendar()}
+                {activeTab === Tab.PROFILE && renderProfile()}
+              </main>
+
+              {showTimer && <Timer onClose={() => setShowTimer(false)} />}
+              <ApiKeyModal isOpen={showApiKeyModal} onClose={() => setShowApiKeyModal(false)} onSave={handleSaveKey} />
+
+              <nav className="fixed bottom-0 left-0 w-full bg-nike-grey/95 backdrop-blur-md border-t border-gray-800 pb-safe pt-2 z-40">
+                <div className="max-w-lg mx-auto flex justify-around items-center h-16 px-2">
+                    {[
+                        { tab: Tab.HOME, icon: Icons.Home, label: "Home" },
+                        { tab: Tab.WORKOUT, icon: Icons.Dumbbell, label: "Workout" },
+                        { tab: Tab.CALENDAR, icon: Icons.Calendar, label: "Logs" },
+                        { tab: Tab.PROFILE, icon: Icons.User, label: "Profile" },
+                    ].map((item) => (
+                        <button key={item.tab} onClick={() => setActiveTab(item.tab)} className={`flex flex-col items-center justify-center w-full h-full transition-colors ${activeTab === item.tab ? 'text-nike-volt' : 'text-gray-500 hover:text-gray-300'}`}>
+                            <i className={`${item.icon} text-xl mb-1`}></i>
+                            <span className="text-[10px] uppercase font-bold tracking-wider">{item.label}</span>
+                        </button>
+                    ))}
+                </div>
+              </nav>
+            </div>
+          );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById('root'));
+      root.render(<App />);
+    </script>
+  </body>
+</html>
